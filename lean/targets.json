@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-234809-959E-TebniA350759PrimeCongruences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that there exists an integer sequence $a(0),a(1),\\ldots$ with the following formal exponential generating function.\n\n$$\n\\sum_{n=0}^\\infty a(n)\\frac{x^n}{n!}\n  = \\exp\\!\\bigl(-1+(1+x)(1-\\log(1+x))\\bigr).\n$$\n\nProve that every such sequence satisfies both of the following congruences for every prime $p$.\n\n$$\n\\begin{aligned}\na(p)+a(p+1)-2 &\\equiv 0 \\pmod p,\\\\\na(p+1) &\\equiv 1 \\pmod{(p+1)p}.\n\\end{aligned}\n$$",
+          "title": "Tebni’s two prime congruences for OEIS A350759",
+          "value": "The conjectures give residues for the sequence at each prime and its successor, including a residue modulo the product of those consecutive indices."
+        },
+        "zh": {
+          "statement": "证明存在整数数列 $a(0),a(1),\\ldots$，其形式指数生成函数如下。\n\n$$\n\\sum_{n=0}^\\infty a(n)\\frac{x^n}{n!}\n  = \\exp\\!\\bigl(-1+(1+x)(1-\\log(1+x))\\bigr).\n$$\n\n证明对每个满足上述条件的数列及每个素数 $p$，下列两个同余式均成立。\n\n$$\n\\begin{aligned}\na(p)+a(p+1)-2 &\\equiv 0 \\pmod p,\\\\\na(p+1) &\\equiv 1 \\pmod{(p+1)p}.\n\\end{aligned}\n$$",
+          "title": "Tebni 关于 OEIS A350759 的两个素数同余猜想",
+          "value": "这两个猜想刻画了数列在素数及其后一项处的余数，并给出了后一项模这两个相邻指标之积的余数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mélika Tebni"
+        ],
+        "locator": "OEIS A350759, COMMENTS, both conjecture lines, and FORMULA, the exponential generating function",
+        "path": "README.md",
+        "prior_credit": "Mélika Tebni posed the two congruences. Paul D. Hanna’s expansion in OEIS A176118 is prior work used in the Trureturing proof of both congruences.",
+        "revision": "0de5a3173ab9425b7a752e6f8b025b4b4687109d",
+        "sha256": "10a3f0c3a3dce4cebef450088d1f3e072902a63688ba621e439050622a721249"
+      },
+      "state": "preparing",
+      "target_digest": "bb52684870e0c4175076dab20c0fad87327b99b7c90e8b1e6c08b4f1b81c93d0"
+    }
+  }
 }
