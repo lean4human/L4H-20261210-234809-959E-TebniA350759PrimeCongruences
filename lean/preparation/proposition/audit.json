@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero is included in the coefficient equality, with zero factorial equal to one and the source exponential having constant coefficient one.",
+      "clause": "source-sequence-existence",
+      "conclusion": "The first conjunct asserts the existence of the integral sequence defined by the exact published generating function, making the subsequent assertions meaningful.",
+      "definitions": "The source series is the formal exponential of exactly the exponent in the original FORMULA line. The sequence condition uses the degree-n coefficient equal to the integer term cast to rationals divided by the natural factorial.",
+      "dependencies": "The source series uses Mathlib formal substitution with the inner series first and formal logarithm of one plus the variable. The frozen coefficient definition uses PowerSeries.mk.",
+      "hypotheses": "The power series is interpreted over the rational numbers. The inner argument has constant coefficient zero, so formal substitution into the exponential is admissible.",
+      "nonvacuity": "A fixed upstream theorem supplies an integer sequence satisfying this equality. All natural factorials are nonzero in the rational numbers, so the coefficients specify at most one such sequence.",
+      "quantifiers": "There exists an entire function from natural indices to integers, with the coefficient equality required simultaneously in all degrees.",
+      "scope_and_credit": "The definition and sequence itself come from the A350759 FORMULA and OFFSET fields of Mélika Tebni’s entry. The explicit existence conjunct agrees with the fixed Trureturing claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural numbers zero and one fail primality, and the prime two is included. There is no odd-prime hypothesis.",
+      "clause": "universal-prime-scope",
+      "conclusion": "Under these hypotheses, a conjunction requires both congruence assertions in the same universally quantified statement.",
+      "definitions": "The predicate isSourceSequence is exact equality of rational formal exponential generating functions. The primality predicate is the standard natural-number primality predicate.",
+      "dependencies": "The quantifiers use natural indices, integer sequence values and Mathlib Nat.Prime. The same predicate is used by both conjuncts.",
+      "hypotheses": "Each congruence has the hypothesis that the sequence satisfies the source generating function and that p is prime. There are no further index restrictions.",
+      "nonvacuity": "The preceding existence conjunct supplies a sequence satisfying the source predicate. Natural primes exist, including two.",
+      "quantifiers": "The second conjunct universally ranges over every integer sequence meeting the source condition and every natural prime p.",
+      "scope_and_credit": "The first COMMENTS line explicitly says for all p prime, and the next line continues the same conjecture list. Both belong to Mélika Tebni’s A350759 entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If p is two, the indices are two and three and the modulus is two. The quantifier includes this prime and permits negative sequence values.",
+      "clause": "first-congruence",
+      "conclusion": "The first assertion exactly matches the published difference being congruent to zero modulo p, with subtraction and addition performed on integer terms.",
+      "definitions": "The integer congruence relation compares the sum of the terms at p and its successor minus two with zero, with modulus the integer cast of p.",
+      "dependencies": "The terms have type integer and Int.ModEq has modulus the integer cast of the natural prime. The target uses the standard integer congruence relation.",
+      "hypotheses": "The integer sequence has the source exponential generating function, and p is a natural prime. Both hypotheses are inherited from the preceding binders.",
+      "nonvacuity": "The explicit existence conjunct provides an integer sequence with the required generating function. Thus this conclusion imposes a residue condition on the defined sequence.",
+      "quantifiers": "For every integer sequence meeting the source predicate and for every natural prime p, this is the first required conclusion.",
+      "scope_and_credit": "This matches the first conjecture in A350759 COMMENTS, source snapshot line 200, credited to Mélika Tebni’s entry. The fixed result proves this conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the prime is two, the natural product is six and the assertion concerns the sequence term at index three. Every prime is covered.",
+      "clause": "second-congruence",
+      "conclusion": "The successor value is congruent to one modulo the product of the prime and its successor, as explicitly written in the second COMMENTS line.",
+      "definitions": "The modulus is exactly the natural product of p plus one and p, converted to an integer. The compared term is the sequence value at the successor and its residue is one.",
+      "dependencies": "The natural product is formed before coercion to integer, and the relation is Int.ModEq. Its arguments retain the positive product modulus, the integer term, and residue one.",
+      "hypotheses": "The same source sequence equality and prime hypothesis govern this assertion. No primality requirement is imposed on the successor.",
+      "nonvacuity": "The sequence exists by the first conjunct and is uniquely specified by its generating function. Every prime is a permissible index for this residue condition.",
+      "quantifiers": "For every source sequence and every natural prime p, the second congruence is required in addition to the first.",
+      "scope_and_credit": "This is the second conjecture in A350759 COMMENTS, source snapshot line 202, with the prime quantifier inherited from line 200. The same fixed Trureturing result proves it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero and the prime two are both included. No positivity of sequence values is imposed, in agreement with the signed data in the OEIS entry.",
+      "clause": "domains-and-prime-two",
+      "conclusion": "The two conclusions retain their original residues and moduli over the integers, and the existence condition covers the full sequence from degree zero onwards.",
+      "definitions": "The rational source series and factorial-scaled coefficients are encoded by PowerSeries over the rationals. Both modulus expressions and the compared values belong to the integers.",
+      "dependencies": "The mathematical domains are Mathlib natural numbers, integers and rationals with standard casts. The logarithm is the formal logarithm of one plus the variable.",
+      "hypotheses": "The sequence is zero-indexed and integral, its formal generating function equals the stated source series, and the prime is a natural number satisfying Nat.Prime.",
+      "nonvacuity": "The existence conjunct prevents a vacuous conditional over an empty class of sequences. Every natural factorial is invertible in the rationals, fixing the coefficient interpretation.",
+      "quantifiers": "The sequence is indexed over all natural numbers with integer values. The prime quantifier covers all natural primes for each sequence satisfying the definition.",
+      "scope_and_credit": "OFFSET, FORMULA and COMMENTS jointly support these domain choices. The fixed upstream claim and the frozen target retain the exact same quantified obligations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "41dca674e96bfefb1c35dbf7a6ad3e89e4591e8c38a2f72d11659ef7ae28e6e5",
+  "repository": "lean4human/L4H-20261210-234809-959E-TebniA350759PrimeCongruences",
+  "reviewer_operation": "site-review-LlxmMnz2F8wda2B7D6r9hvlAmo4OdQfYx8Szuvo7kPo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived original OEIS A350759 page supplies the zero-based offset, the precise exponential generating function and both consecutive conjecture lines. The frozen README states the generating function and sequence existence, then both congruences under the shared universal prime quantifier. Its assumptions specify rational formal series, integer congruences and inclusion of prime two. The frozen Lean proposition explicitly requires the integer source sequence to exist and universally asserts both congruences under exactly the source predicate and primality. The entry author and date are supported by the AUTHOR field, and the fixed Blueprint identifies the source as revision 17. The two conjecture lines are the complete requested source claim. The saved prior-solution citation points to the fixed declaration proving the exact combined proposition.",
+  "source_digest": "10a3f0c3a3dce4cebef450088d1f3e072902a63688ba621e439050622a721249",
+  "target_id": "proposition"
+}

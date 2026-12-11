@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Show that there exists an integer sequence $a(0),a(1),\\ldots$ with the following formal exponential generating function.\n\n$$\n\\sum_{n=0}^\\infty a(n)\\frac{x^n}{n!}\n  = \\exp\\!\\bigl(-1+(1+x)(1-\\log(1+x))\\bigr).\n$$",
+      "id": "source-sequence-existence",
+      "lean_fragment": "  let sourceSeries : PowerSeries ℚ :=\n    PowerSeries.subst\n      (-1 + (1 + PowerSeries.X) * (1 - PowerSeries.log ℚ))\n      (PowerSeries.exp ℚ)\n  let isSourceSequence : (ℕ → ℤ) → Prop := fun a =>\n    PowerSeries.mk (fun n => (a n : ℚ) / (n.factorial : ℚ)) = sourceSeries\n  (∃ a : ℕ → ℤ, isSourceSequence a) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every such sequence satisfies both of the following congruences for every prime $p$.",
+      "id": "universal-prime-scope",
+      "lean_fragment": "    ∀ a : ℕ → ℤ, isSourceSequence a →\n      ∀ p : ℕ, Nat.Prime p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(p)+a(p+1)-2 &\\equiv 0 \\pmod p,\\\\",
+      "id": "first-congruence",
+      "lean_fragment": "        Int.ModEq (p : ℤ) (a p + a (p + 1) - 2) 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(p+1) &\\equiv 1 \\pmod{(p+1)p}.",
+      "id": "second-congruence",
+      "lean_fragment": "        Int.ModEq (((p + 1) * p : ℕ) : ℤ) (a (p + 1)) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Indices start at zero. The generating function is a formal power series over $\\mathbb{Q}$. Congruences are in $\\mathbb{Z}$, and the prime $p=2$ is included.",
+      "id": "domains-and-prime-two",
+      "lean_fragment": "  let sourceSeries : PowerSeries ℚ :=\n    PowerSeries.subst\n      (-1 + (1 + PowerSeries.X) * (1 - PowerSeries.log ℚ))\n      (PowerSeries.exp ℚ)\n  let isSourceSequence : (ℕ → ℤ) → Prop := fun a =>\n    PowerSeries.mk (fun n => (a n : ℚ) / (n.factorial : ℚ)) = sourceSeries\n  (∃ a : ℕ → ℤ, isSourceSequence a) ∧\n    ∀ a : ℕ → ℤ, isSourceSequence a →\n      ∀ p : ℕ, Nat.Prime p →\n        Int.ModEq (p : ℤ) (a p + a (p + 1) - 2) 0 ∧\n        Int.ModEq (((p + 1) * p : ℕ) : ℤ) (a (p + 1)) 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0de5a3173ab9425b7a752e6f8b025b4b4687109d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition makes existence and the defining exponential generating function explicit, and requires both published congruences for every prime and every sequence with that generating function. The fixed Trureturing theorem proves the entire proposition.",
+      "credit": "Mélika Tebni is the author of OEIS A350759, whose entry dated January 14, 2022 records both conjectures. The independent formal solution is credited to Trureturing. The solution also acknowledges Paul D. Hanna’s rising factorial expansion from OEIS A176118.",
+      "motivation": "The OEIS entry asks for two uniform prime congruences of its integer sequence. Together they relate the values at each prime and its successor, with a stronger residue condition at the successor modulo the product of the two indices.",
+      "statement": "Show that there exists an integer sequence $a(0),a(1),\\ldots$ with the following formal exponential generating function.\n\n$$\n\\sum_{n=0}^\\infty a(n)\\frac{x^n}{n!}\n  = \\exp\\!\\bigl(-1+(1+x)(1-\\log(1+x))\\bigr).\n$$\n\nProve that every such sequence satisfies both of the following congruences for every prime $p$.\n\n$$\n\\begin{aligned}\na(p)+a(p+1)-2 &\\equiv 0 \\pmod p,\\\\\na(p+1) &\\equiv 1 \\pmod{(p+1)p}.\n\\end{aligned}\n$$",
+      "title": "Tebni’s two prime congruences for OEIS A350759"
+    },
+    "zh": {
+      "contribution": "冻结命题明确断言满足原始指数生成函数的整数数列存在，并要求每个满足该生成函数的数列对每个素数都符合原文两条同余。Trureturing 的固定定理给出了完整命题的形式化证明。",
+      "credit": "Mélika Tebni 是日期为 2022 年 1 月 14 日的 OEIS A350759 条目作者，该条目记载了两条猜想。完整形式化解答归功于 Trureturing，所用升阶乘展开归功于 OEIS A176118 中的 Paul D. Hanna。",
+      "motivation": "原始 OEIS 条目提出整数数列在所有素数处的两条同余猜想。两条结论联系素数指标及其后一项的数列值，并给出后一项模相邻指标之积的更强余数条件。",
+      "statement": "证明存在整数数列 $a(0),a(1),\\ldots$，其形式指数生成函数如下。\n\n$$\n\\sum_{n=0}^\\infty a(n)\\frac{x^n}{n!}\n  = \\exp\\!\\bigl(-1+(1+x)(1-\\log(1+x))\\bigr).\n$$\n\n证明对每个满足上述条件的数列及每个素数 $p$，下列两个同余式均成立。\n\n$$\n\\begin{aligned}\na(p)+a(p+1)-2 &\\equiv 0 \\pmod p,\\\\\na(p+1) &\\equiv 1 \\pmod{(p+1)p}.\n\\end{aligned}\n$$",
+      "title": "Tebni 关于 OEIS A350759 的两个素数同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-234809-959E-TebniA350759PrimeCongruences",
+  "review_scope": {
+    "boundary_cases": "The prime quantifier includes two. At that prime the first modulus is two and the successor modulus is six. The generating function includes the degree-zero coefficient and has formal exponential constant coefficient one.",
+    "correspondence": {
+      "conclusion": "The first conclusion says that the sum of the sequence values at a prime and its successor, decreased by two, has residue zero modulo the prime. The second says the successor value has residue one modulo the product of the prime and its successor. Both conclusions are required together.",
+      "correspondence": "The local definitions in the frozen proposition implement the exact coefficient specification and source series, and its existence conjunct and universal conditional conjunct preserve the entire source sequence and both conjecture lines. The modulus product is formed on natural numbers and cast to integers before integer congruence.",
+      "definitions": "The exponent is the product of the sum of one and the variable with the difference between one and the formal logarithm of that same sum, decreased by one. The source series is its formal exponential. The coefficient in degree n is the nth integer sequence value divided by the factorial of n. Lean substitution places this inner argument first and the exponential second.",
+      "hypotheses": "Sequence indices are natural numbers and values are integers. The generating function equality is over rational formal series. The only index restriction for the congruences is primality of the natural number p.",
+      "reviewer": "site-review-LlxmMnz2F8wda2B7D6r9hvlAmo4OdQfYx8Szuvo7kPo",
+      "scope": "The review covers both independently identifiable conjecture lines in the same OEIS entry and the integral sequence they describe. The entry author is Mélika Tebni, and the entry date is January 14, 2022. The supplied snapshot gives the entry date but no separate date for each conjecture. The fixed Blueprint identifies revision 17. Related refinements and other OEIS entries have distinct source coordinates.",
+      "source_statement": "OEIS A350759 contains two consecutive conjecture lines in COMMENTS. The first explicitly ranges over every prime and the second inherits that range. FORMULA specifies the exponential generating function of the same sequence and OFFSET starts the sequence at zero."
+    },
+    "dependencies": "The target imports Mathlib and uses rational PowerSeries.log, PowerSeries.exp, PowerSeries.subst, PowerSeries.mk, natural factorial and primality, and Int.ModEq. The fixed external proof uses the same source series and sequence condition and establishes the existence and both congruences.",
+    "domains": "The sequence has all natural indices including zero and arbitrary integer terms. Rational coefficients allow division by every natural factorial, and the residue relations are integer congruences with natural prime moduli cast to integers.",
+    "nonvacuity": "The first conjunct explicitly asserts existence of the source sequence. The factorial scaling determines each term uniquely from the generating function because every natural factorial is nonzero in the rational numbers. The implication for every such sequence therefore represents a genuine property of the published sequence.",
+    "preparer": "site-publication-0de5a3173ab9425b7a752e6f8b025b4b4687109d",
+    "reviewer": "site-review-LlxmMnz2F8wda2B7D6r9hvlAmo4OdQfYx8Szuvo7kPo",
+    "source_sha256": "10a3f0c3a3dce4cebef450088d1f3e072902a63688ba621e439050622a721249",
+    "target_digest": "bb52684870e0c4175076dab20c0fad87327b99b7c90e8b1e6c08b4f1b81c93d0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mélika Tebni"
+    ],
+    "locator": "OEIS A350759, COMMENTS, both conjecture lines, and FORMULA, the exponential generating function",
+    "path": "README.md",
+    "prior_credit": "Mélika Tebni posed the two congruences. Paul D. Hanna’s expansion in OEIS A176118 is prior work used in the Trureturing proof of both congruences.",
+    "revision": "0de5a3173ab9425b7a752e6f8b025b4b4687109d",
+    "sha256": "10a3f0c3a3dce4cebef450088d1f3e072902a63688ba621e439050622a721249"
+  },
+  "source_digest": "10a3f0c3a3dce4cebef450088d1f3e072902a63688ba621e439050622a721249",
+  "sources": {
+    "README.md": {
+      "sha256": "10a3f0c3a3dce4cebef450088d1f3e072902a63688ba621e439050622a721249"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let sourceSeries : PowerSeries ℚ :=\n    PowerSeries.subst\n      (-1 + (1 + PowerSeries.X) * (1 - PowerSeries.log ℚ))\n      (PowerSeries.exp ℚ)\n  let isSourceSequence : (ℕ → ℤ) → Prop := fun a =>\n    PowerSeries.mk (fun n => (a n : ℚ) / (n.factorial : ℚ)) = sourceSeries\n  (∃ a : ℕ → ℤ, isSourceSequence a) ∧\n    ∀ a : ℕ → ℤ, isSourceSequence a →\n      ∀ p : ℕ, Nat.Prime p →\n        Int.ModEq (p : ℤ) (a p + a (p + 1) - 2) 0 ∧\n        Int.ModEq (((p + 1) * p : ℕ) : ℤ) (a (p + 1)) 1\n",
+    "state": "preparing",
+    "target_digest": "bb52684870e0c4175076dab20c0fad87327b99b7c90e8b1e6c08b4f1b81c93d0"
+  },
+  "target_id": "proposition"
+}
