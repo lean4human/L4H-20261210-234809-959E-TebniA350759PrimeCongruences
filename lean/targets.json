@@ -24,6 +24,30 @@
           "value": "这两个猜想刻画了数列在素数及其后一项处的余数，并给出了后一项模这两个相邻指标之积的余数。"
         }
       },
+      "review": {
+        "boundary_cases": "The prime quantifier includes two. At that prime the first modulus is two and the successor modulus is six. The generating function includes the degree-zero coefficient and has formal exponential constant coefficient one.",
+        "correspondence": {
+          "conclusion": "The first conclusion says that the sum of the sequence values at a prime and its successor, decreased by two, has residue zero modulo the prime. The second says the successor value has residue one modulo the product of the prime and its successor. Both conclusions are required together.",
+          "correspondence": "The local definitions in the frozen proposition implement the exact coefficient specification and source series, and its existence conjunct and universal conditional conjunct preserve the entire source sequence and both conjecture lines. The modulus product is formed on natural numbers and cast to integers before integer congruence.",
+          "definitions": "The exponent is the product of the sum of one and the variable with the difference between one and the formal logarithm of that same sum, decreased by one. The source series is its formal exponential. The coefficient in degree n is the nth integer sequence value divided by the factorial of n. Lean substitution places this inner argument first and the exponential second.",
+          "hypotheses": "Sequence indices are natural numbers and values are integers. The generating function equality is over rational formal series. The only index restriction for the congruences is primality of the natural number p.",
+          "reviewer": "site-review-LlxmMnz2F8wda2B7D6r9hvlAmo4OdQfYx8Szuvo7kPo",
+          "scope": "The review covers both independently identifiable conjecture lines in the same OEIS entry and the integral sequence they describe. The entry author is Mélika Tebni, and the entry date is January 14, 2022. The supplied snapshot gives the entry date but no separate date for each conjecture. The fixed Blueprint identifies revision 17. Related refinements and other OEIS entries have distinct source coordinates.",
+          "source_statement": "OEIS A350759 contains two consecutive conjecture lines in COMMENTS. The first explicitly ranges over every prime and the second inherits that range. FORMULA specifies the exponential generating function of the same sequence and OFFSET starts the sequence at zero."
+        },
+        "dependencies": "The target imports Mathlib and uses rational PowerSeries.log, PowerSeries.exp, PowerSeries.subst, PowerSeries.mk, natural factorial and primality, and Int.ModEq. The fixed external proof uses the same source series and sequence condition and establishes the existence and both congruences.",
+        "domains": "The sequence has all natural indices including zero and arbitrary integer terms. Rational coefficients allow division by every natural factorial, and the residue relations are integer congruences with natural prime moduli cast to integers.",
+        "evidence": {
+          "audit_sha256": "d8d48cd8425c96ab67cf3dc5c4e8994eb5d8f4e419a2fe909bf38b07188809f4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "41dca674e96bfefb1c35dbf7a6ad3e89e4591e8c38a2f72d11659ef7ae28e6e5"
+        },
+        "nonvacuity": "The first conjunct explicitly asserts existence of the source sequence. The factorial scaling determines each term uniquely from the generating function because every natural factorial is nonzero in the rational numbers. The implication for every such sequence therefore represents a genuine property of the published sequence.",
+        "preparer": "site-publication-0de5a3173ab9425b7a752e6f8b025b4b4687109d",
+        "reviewer": "site-review-LlxmMnz2F8wda2B7D6r9hvlAmo4OdQfYx8Szuvo7kPo",
+        "source_sha256": "10a3f0c3a3dce4cebef450088d1f3e072902a63688ba621e439050622a721249",
+        "target_digest": "bb52684870e0c4175076dab20c0fad87327b99b7c90e8b1e6c08b4f1b81c93d0"
+      },
       "source": {
         "authors": [
           "Mélika Tebni"
@@ -34,7 +58,7 @@
         "revision": "0de5a3173ab9425b7a752e6f8b025b4b4687109d",
         "sha256": "10a3f0c3a3dce4cebef450088d1f3e072902a63688ba621e439050622a721249"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bb52684870e0c4175076dab20c0fad87327b99b7c90e8b1e6c08b4f1b81c93d0"
     }
   }
